@@ -42,6 +42,8 @@ for(const [product, quantity, size, price, bundle, sizeLabel] of [['BioRNA-C','1
  flow.node('#edit-inquiry').listeners.click();
  assert.equal(flow.node('#inquiry-review').hidden,true);
 }
-assert.equal(mount('','').node('[data-review-price]').textContent,'AntiScar $500 · BioRNA-C $500');
+assert.equal(mount('','').node('[data-review-price]').textContent,'$500 per box');
 assert.equal(mount('','').node('[data-review-bundle]').textContent,'Confirmed in your itemized quote');
 console.log('Verified public bundle totals and links, bundle-total quote review at all quantities, review/edit and plain confirmation.');
+
+assert.equal(mount('', '1', '2').node('[data-review-price]').textContent, '$135 per box');

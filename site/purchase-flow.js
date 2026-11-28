@@ -14,11 +14,11 @@
   const product = fields.product.value;
   const size = fields.size && fields.size.value || '8';
   setText('[data-review-product]', product || 'Help me choose');
-  setText('[data-review-size]', product ? (size === '24' ? '24 patches per box' : size === '2' ? '2 patches per box' : '8 patches per box') : 'Confirm with our team');
+  setText('[data-review-size]', size + ' patches per box');
   setText('[data-review-quantity]', quantity ? quantity + (quantity === 1 ? ' box' : ' boxes') : 'Confirm with our team');
   setText('[data-review-contact]', fields.email.value);
   setText('[data-review-shipping]', [fields.country.value, fields.postal_code.value].filter(Boolean).join(' · ') || 'Confirm with our team');
-  setText('[data-review-price]', product ? '$' + (size === '24' ? '1,150' : size === '2' ? '135' : '500') + ' per box' : 'AntiScar $500 · BioRNA-C $500');
+  setText('[data-review-price]', '$' + (size === '24' ? '1,150' : size === '2' ? '135' : '500') + ' per box');
   const prices = size === '24' ? [1150, 2250, 3000] : size === '2' ? [135] : [500, 900, 1250, 1600];
   const maxQuantity = size === '24' ? 3 : size === '2' ? 1 : 4;
   const total = Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity && product ? prices[quantity - 1] : null;
