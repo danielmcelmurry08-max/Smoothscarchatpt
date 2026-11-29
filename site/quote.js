@@ -6,13 +6,7 @@
  const form=document.querySelector('[data-quote-form]'); if(!form)return;
  const product=form.elements.product;
  const requested=params.get('product');if(requested==='daily'||requested==='antiscar'||requested==='BioRNA Antiscar'||requested==='BioRNA Daily (Antiscar)')product.value='BioRNA AntiScar';if(requested==='c'||requested==='BioRNA-C')product.value='BioRNA-C';
- const requestedSize=params.get('size');if(form.elements.size&&(requestedSize==='24'||requestedSize==='8'))form.elements.size.value=requestedSize;
- if(requestedSize==='2' && form.elements.size){
-  form.elements.size.value='';
-  const notice=document.createElement('p');
-  notice.textContent='The 2-patch starter is coming soon. Select an available box size to request a quote.';
-  form.elements.size.before(notice);
- }
+ const requestedSize=params.get('size');if(form.elements.size&&(requestedSize==='24'||requestedSize==='8'||requestedSize==='2'))form.elements.size.value=requestedSize;
  const requestedQuantity=Number(params.get('quantity'));if(form.elements.quantity&&Number.isInteger(requestedQuantity)&&requestedQuantity>=1&&requestedQuantity<=4)form.elements.quantity.value=String(requestedQuantity);
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(!form.reportValidity())return;
@@ -34,7 +28,6 @@ window.addEventListener('pageshow',()=>{const form=document.querySelector('[data
  const money=n=>'$'+n.toLocaleString('en-US');
  const line=(product,size)=>'<p><strong>'+product+' — $'+bundles[product][size].single.toLocaleString('en-US')+'/box, '+size+' patches, twice weekly 8–12 hours.</strong></p>';
  const update=()=>{
-  if(form.elements.size && !form.elements.size.value){summary.textContent='Select a box size to see pricing.';return;}
   const value=form.elements.product.value;
   const size=form.elements.size&&form.elements.size.value||'8';
   const base=value==='BioRNA-C'?line(value,size):value==='BioRNA AntiScar'?line(value,size):line('BioRNA AntiScar','8')+line('BioRNA-C','8');
