@@ -30,12 +30,16 @@ window.addEventListener('pageshow',()=>{const form=document.querySelector('[data
  const update=()=>{
   const value=form.elements.product.value;
   const size=form.elements.size&&form.elements.size.value||'8';
-  const base=value==='BioRNA-C'?line(value,size):value==='BioRNA AntiScar'?line(value,size):line('BioRNA AntiScar','8')+line('BioRNA-C','8');
-  const qty=Math.floor(Number(form.elements.quantity&&form.elements.quantity.value));
+  const base=value==='BioRNA-C'?line(value,size):value==='BioRNA AntiScar'?line(value,size):line('BioRNA AntiScar',size)+line('BioRNA-C',size);
+  const qty=Number(form.elements.quantity&&form.elements.quantity.value);
   const ladder=bundles[value]&&bundles[value][size];
   if(!ladder||!Number.isInteger(qty)||qty<1){summary.innerHTML=base;return;}
   const maxPacks=size==='24'?3:size==='2'?1:4;
-  const total=qty<=maxPacks?ladder.packs[qty]:ladder.packs[maxPacks]+(qty-maxPacks)*ladder.single;
+  if(qty>maxPacks){
+   summary.innerHTML=base+'<p>The team will confirm pricing for this quantity in your itemized quote.</p>';
+   return;
+  }
+  const total=ladder.packs[qty];
   const save=qty*ladder.single-total;
   const boxes=qty===1?'1 box':qty+' boxes';
   summary.innerHTML=base+'<p><strong>'+boxes+': '+money(total)+' total'+(save>0?' · Save '+money(save)+' vs individual boxes':'')+'.</strong></p>';
