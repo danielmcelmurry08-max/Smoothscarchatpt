@@ -1,4 +1,5 @@
 (() => {
+  if(typeof navigator!=='undefined'&&(navigator.globalPrivacyControl||navigator.doNotTrack==='1'))return;
   const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   const params = new URLSearchParams(location.search);
   try {
