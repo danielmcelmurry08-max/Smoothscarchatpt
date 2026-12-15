@@ -1,20 +1,29 @@
 # SmoothScar Inc.
 
+SmoothScar sells BioRNA scar-care patches for fully closed scars. Start only after the wound is fully closed. Never apply to open or infected wounds. Ask your care team how long to continue.
+
+## How it works
+Hyaluronic acid microneedles hydrate the scar as they dissolve, delivering RNA right into the scar tissue. The patches are steroid-free, worn overnight, with no mixing or measuring.
+
+## Products
+BioRNA AntiScar: for fully closed post-surgical scars. $500 per box, 8 single-use patches, twice-weekly routine, worn 8-12 hours overnight. A 2-patch starter box is $135 and a 24-patch box is $1,150.
+BioRNA-C: for fully closed C-section scars. $500 per box, 8 single-use patches, twice-weekly routine, worn 8-12 hours overnight. A 2-patch starter box is $135 and a 24-patch box is $1,150.
+
+Customers request an itemized quote; checkout/payment is not processed on this site. Shipping and tax are confirmed before accepting an order.
 Customers: https://smoothscar.com/customer/
 Providers: https://smoothscar.com/provider/
-BioRNA AntiScar: $500 per box. 8 single-use patches, twice-weekly routine, worn 8–12 hours overnight. A 2-patch starter box is $135 and a 24-patch box is $1,150.
-BioRNA-C: $500 per box, 8 single-use patches, twice-weekly routine, worn 8–12 hours overnight. A 2-patch starter box is $135 and a 24-patch box is $1,150. Contact our team for current offers after submitting an inquiry.
-Customers request an itemized quote; checkout/payment is not processed on this site. Shipping and tax are confirmed before accepting an order.
-Start only after the wound is fully closed. Never apply to open or infected wounds.
 
+## Evidence, with its limits
+- Up to 95% reduction in scar volume: manufacturer-reported study, highest reported result, not the average. Individual results vary.
+- 85% no worsening after stopping: manufacturer-reported follow-up, mean 16.1 months. Not a guarantee of durability.
+- 8/10 prefer BioRNA AntiScar over silicone gel sheets: manufacturer-supplied participant preference summary; individual experiences vary.
+- A 2024 British Journal of Dermatology trial (doi.org/10.1093/bjd/ljae347) compared a SPARC-targeting siRNA microneedle patch against silicone sheets; the studied patch side measured about 30% lower remaining scar volume. That trial studied a specific siRNA patch, not the BioRNA patches sold here, and does not establish identical results for BioRNA AntiScar or BioRNA-C.
+
+## Guides
 Evidence & Education: https://smoothscar.com/evidence-education/
-
-Scar-care guides:
 How to remove a scar: https://smoothscar.com/evidence-education/how-to-remove-a-scar/
 How to prevent a scar: https://smoothscar.com/evidence-education/how-to-prevent-a-scar/
 BioRNA patch vs silicone scar sheets: https://smoothscar.com/evidence-education/biorna-vs-silicone-sheets/
 C-section scar care: https://smoothscar.com/evidence-education/c-section-scar-care/
 Scar care after knee replacement: https://smoothscar.com/evidence-education/knee-replacement-scar-care/
-
 Evidence: https://smoothscar.com/scar-care-science/
-A 2024 trial compared SPARC-targeting siRNA microneedles against silicone sheets. This is not proof that every marketed hydrolyzed-RNA formulation or BioRNA-C produces the same clinical effects.
