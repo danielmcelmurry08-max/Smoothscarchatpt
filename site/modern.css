@@ -285,3 +285,29 @@ html.lenis,html.lenis body{height:auto}
    headline at first paint and cost 1.5 points in the re-grade). */
 .w-wrap{display:inline-block;vertical-align:top}
 .w-inner{display:inline-block;will-change:transform}
+
+/* Keep the site tagline separate from the quote and menu controls. */
+.conversion-update header .brand > .note{display:none}
+.conversion-update header .brand{min-width:0}
+@media(min-width:1200px){
+ .conversion-update header .brand > .note{display:block;font-size:.72rem;line-height:1.25;letter-spacing:normal;font-weight:500}
+}
+@media(max-width:760px){
+ .conversion-update header nav{min-height:60px;padding:8px 12px}
+ .conversion-update header .brand{display:flex;align-items:center;padding:6px 10px;font-size:clamp(.8125rem,3.85vw,1.125rem);line-height:1.15}
+ .conversion-update header .header-quote{padding-inline:10px}
+}
+
+/* Tighter rhythm where padded sections meet; leave forms and price cards alone. */
+.home-page main>.wrap{padding-block:clamp(28px,4.2vw,56px)}
+.home-page .home-below-hero>.wrap{padding:clamp(28px,4.2vw,54px) 0}
+.home-page .hero-inner{padding-block:clamp(26px,4.2vw,56px)}
+.home-page .hero-inner>.real-product img{max-height:480px}
+.customer-comparison{padding-bottom:clamp(18px,2.5vw,32px)}
+.patient-protocol{padding-top:clamp(20px,3vw,36px)}
+.patient-protocol>.eyebrow{margin-bottom:10px}
+@media(max-width:760px){
+ .home-page .hero-inner{gap:22px}
+ .home-page .hero-inner>.real-product img{max-height:320px}
+ .patient-protocol>.product-photo{margin-block:18px}
+}
