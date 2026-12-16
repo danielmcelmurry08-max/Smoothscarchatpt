@@ -140,7 +140,7 @@ textarea,input,select{min-width:0}
 .conversion-update header .social-link{background:rgba(255,255,255,.25);border-color:transparent;min-width:38px;min-height:38px}
 .glass-menu-toggle{display:none;align-items:center;justify-content:center;color:var(--ink);border-radius:50%;width:44px;height:44px;padding:10px;flex-shrink:0}
 .glass-menu-toggle svg{width:22px;height:22px}.glass-menu-toggle .menu-close{display:none}.nav-open .glass-menu-toggle .menu-lines{display:none}.nav-open .glass-menu-toggle .menu-close{display:block}
-@media(max-width:760px){
+@media(max-width:1199px){
  .conversion-update header nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;padding:10px 12px;align-items:center}
  .conversion-update header .brand{grid-column:1;grid-row:1;font-size:clamp(14px,4vw,18px);padding:12px 13px;justify-self:start;letter-spacing:-.65px;max-width:100%;min-height:44px}
  .conversion-update header .header-quote{grid-column:2;grid-row:1;padding:10px 12px;font-size:11px;min-height:44px}
@@ -292,7 +292,7 @@ html.lenis,html.lenis body{height:auto}
 @media(min-width:1200px){
  .conversion-update header .brand > .note{display:block;font-size:.72rem;line-height:1.25;letter-spacing:normal;font-weight:500}
 }
-@media(max-width:760px){
+@media(max-width:1199px){
  .conversion-update header nav{min-height:60px;padding:8px 12px}
  .conversion-update header .brand{display:flex;align-items:center;padding:6px 10px;font-size:clamp(.8125rem,3.85vw,1.125rem);line-height:1.15}
  .conversion-update header .header-quote{padding-inline:10px}
