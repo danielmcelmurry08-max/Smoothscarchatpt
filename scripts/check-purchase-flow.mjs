@@ -22,7 +22,7 @@ assert.match(customer,/type="submit" data-direct-submit/);
 function mount(product, quantity, size='8') {
  const fields=Object.fromEntries(Object.entries({product,quantity,size}).map(([name,value])=>[name,{value,addEventListener(){}}]));
  const summary={innerHTML:''};
- const form={elements:fields,addEventListener(){}};
+ const form={elements:fields,addEventListener(){},getAttribute:()=> 'customer-quotes'};
  const document={querySelector:s=>({'[data-quote-form]':form,'#quote-product-summary':summary}[s]??null)};
  runInNewContext(code,{URLSearchParams,location:{pathname:'/customer/',search:'',hash:''},document,window:{addEventListener(){}}});
  return summary.innerHTML;

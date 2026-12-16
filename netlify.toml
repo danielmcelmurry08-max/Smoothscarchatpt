@@ -124,3 +124,9 @@
   from = "/returns"
   to = "/customer/#shipping-and-returns"
   status = 301
+
+# Keep the legacy iOS home-screen icon lookup on the branded asset.
+[[redirects]]
+  from = "/apple-touch-icon-precomposed.png"
+  to = "/apple-touch-icon.png"
+  status = 301
