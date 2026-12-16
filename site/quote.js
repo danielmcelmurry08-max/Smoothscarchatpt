@@ -8,15 +8,20 @@
  const requested=params.get('product');if(requested==='daily'||requested==='antiscar'||requested==='BioRNA Antiscar'||requested==='BioRNA Daily (Antiscar)')product.value='BioRNA AntiScar';if(requested==='c'||requested==='BioRNA-C')product.value='BioRNA-C';
  const requestedSize=params.get('size');if(form.elements.size&&(requestedSize==='24'||requestedSize==='8'||requestedSize==='2'))form.elements.size.value=requestedSize;
  const requestedQuantity=Number(params.get('quantity'));if(form.elements.quantity&&Number.isInteger(requestedQuantity)&&requestedQuantity>=1&&requestedQuantity<=4)form.elements.quantity.value=String(requestedQuantity);
+ const formName=form.getAttribute('name');
  let inFlight=false,reference;
  window.addEventListener('pageshow',event=>{if(event.persisted){inFlight=false;const button=form.querySelector('button[type="submit"]');if(button){button.disabled=false;button.textContent=button.dataset?.idleLabel||button.textContent;}}});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(inFlight||!form.reportValidity())return;
   inFlight=true;
   const button=form.querySelector('button[type="submit"]'),label=button.textContent,error=document.querySelector('#form-error');if(button.dataset)button.dataset.idleLabel=label;button.disabled=true;button.textContent='Sending your request…';error.textContent='';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  const inbox=formName==='provider-access'?'providers@smoothscar.com':'contact@smoothscar.com';
   try{const data=new URLSearchParams(new FormData(form));if(typeof crypto?.randomUUID==='function'){reference??='BIO-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();data.set('reference',reference);}
-   const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});if(!response.ok)throw Error('Your request could not be sent. Try again or email '+(form.name==='provider-access'?'providers@smoothscar.com':'contact@smoothscar.com')+'.');window.smoothscarTrack?.('form_post_ok');if(form.name==='customer-quotes'){try{for(const key of ['smoothscar-contact-submitted','smoothscar-quote-context','smoothscar-bundle-confirmed'])sessionStorage.removeItem(key);}catch{}}reference=undefined;location.assign(form.getAttribute('action'));}
-  catch(err){window.smoothscarTrack?.('form_post_error');inFlight=false;error.textContent=err.message;button.disabled=false;button.textContent=label;}
+   const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data,signal:controller.signal});if(!response.ok)throw Error('Form submit failed');window.smoothscarTrack?.('form_post_ok');if(formName==='customer-quotes'){try{for(const key of ['smoothscar-contact-submitted','smoothscar-quote-context','smoothscar-bundle-confirmed'])sessionStorage.removeItem(key);}catch{}}reference=undefined;location.assign(form.getAttribute('action'));}
+  catch(err){window.smoothscarTrack?.('form_post_error');inFlight=false;error.textContent=controller.signal.aborted?'We couldn’t confirm your request. Email '+inbox+' and we can check it for you.':'We couldn’t send your request. Try again or email '+inbox+'.';button.disabled=false;button.textContent=label;}
+  finally{clearTimeout(timeout);}
  });
 })();
 
