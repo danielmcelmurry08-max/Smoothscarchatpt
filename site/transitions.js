@@ -8,6 +8,9 @@
       then settle from a soft blur into the real image (no hard swap).
    4. Velocity tilt — the before/after slider divider swings a few
       degrees in proportion to drag speed, then settles upright.
+   5. Carousel depth — in the horizontal swipe strips, the card
+      nearest the centre stays full scale, sharp and opaque while
+      cards further out shrink slightly, soften and dim.
    The mobile menu's origin-aware grow and the quote button's
    button-to-progress fill are pure CSS in modern.css (the fill is
    switched by the .is-sending class that quote.js already toggles
@@ -148,5 +151,55 @@
         line.style.transform = 'rotate(0deg)';
       }, 90);
     });
+  });
+
+  /* 5. Carousel depth — testimonial / quote swipe strips -------------
+     Where .testimonial-cards / .manufacturer-quotes are a real
+     horizontal strip (on wide screens they are a static grid and
+     nothing scrolls, so the effect never engages there), the card
+     nearest the strip's centre sits full scale, sharp and opaque;
+     cards further out shrink slightly, soften and dim. Depth is a
+     continuous function of distance from centre, recomputed on rAF
+     during any scroll — swipe, wheel, keyboard or programmatic — so
+     the blur has already faded away before a card reaches the centre
+     and text is never blurred at reading position. Card centres are
+     measured from getBoundingClientRect centres, which the centre-
+     origin scale transform does not move, so there is no feedback
+     loop. Only transform / opacity / filter are written: no layout
+     shift, and the strip stays fully swipeable and focusable. */
+  document.querySelectorAll('.testimonial-cards, .manufacturer-quotes').forEach(function (strip) {
+    var cards = Array.prototype.slice.call(strip.children);
+    if (cards.length < 2) return;
+    var ticking = false;
+    var clearDepth = function () {
+      cards.forEach(function (card) {
+        card.classList.remove('depth-card');
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.filter = '';
+      });
+    };
+    var update = function () {
+      ticking = false;
+      if (strip.scrollWidth <= strip.clientWidth + 4) { clearDepth(); return; }
+      var stripRect = strip.getBoundingClientRect();
+      var viewCentre = strip.scrollLeft + strip.clientWidth / 2;
+      cards.forEach(function (card) {
+        var rect = card.getBoundingClientRect();
+        var centre = rect.left + rect.width / 2 - stripRect.left + strip.scrollLeft;
+        var r = Math.min(1, Math.abs(centre - viewCentre) / (strip.clientWidth / 2));
+        card.classList.add('depth-card');
+        card.style.transform = 'scale(' + (1 - 0.07 * r).toFixed(4) + ')';
+        card.style.opacity = (1 - 0.22 * r).toFixed(3);
+        card.style.filter = r < 0.02 ? '' : 'blur(' + (2.5 * r).toFixed(2) + 'px)';
+      });
+    };
+    var request = function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    strip.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    request();
   });
 })();
