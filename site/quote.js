@@ -10,17 +10,17 @@
  const requestedQuantity=Number(params.get('quantity'));if(form.elements.quantity&&Number.isInteger(requestedQuantity)&&requestedQuantity>=1&&requestedQuantity<=4)form.elements.quantity.value=String(requestedQuantity);
  const formName=form.getAttribute('name');
  let inFlight=false,reference;
- window.addEventListener('pageshow',event=>{if(event.persisted){inFlight=false;const button=form.querySelector('button[type="submit"]');if(button){button.disabled=false;button.textContent=button.dataset?.idleLabel||button.textContent;}}});
+ window.addEventListener('pageshow',event=>{if(event.persisted){inFlight=false;const button=form.querySelector('button[type="submit"]');if(button){button.disabled=false;button.classList?.remove('is-sending');button.textContent=button.dataset?.idleLabel||button.textContent;}}});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(inFlight||!form.reportValidity())return;
   inFlight=true;
-  const button=form.querySelector('button[type="submit"]'),label=button.textContent,error=document.querySelector('#form-error');if(button.dataset)button.dataset.idleLabel=label;button.disabled=true;button.textContent='Sending your request…';error.textContent='';
+  const button=form.querySelector('button[type="submit"]'),label=button.textContent,error=document.querySelector('#form-error');if(button.dataset)button.dataset.idleLabel=label;button.disabled=true;button.classList?.add('is-sending');button.textContent='Sending your request…';error.textContent='';
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),15000);
   const inbox=formName==='provider-access'?'providers@smoothscar.com':'contact@smoothscar.com';
   try{const data=new URLSearchParams(new FormData(form));if(typeof crypto?.randomUUID==='function'){reference??='BIO-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();data.set('reference',reference);}
    const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data,signal:controller.signal});if(!response.ok)throw Error('Form submit failed');window.smoothscarTrack?.('form_post_ok');if(formName==='customer-quotes'){try{for(const key of ['smoothscar-contact-submitted','smoothscar-quote-context','smoothscar-bundle-confirmed'])sessionStorage.removeItem(key);}catch{}}reference=undefined;location.assign(form.getAttribute('action'));}
-  catch(err){window.smoothscarTrack?.('form_post_error');inFlight=false;error.textContent=controller.signal.aborted?'We couldn’t confirm your request. Email '+inbox+' and we can check it for you.':'We couldn’t send your request. Try again or email '+inbox+'.';button.disabled=false;button.textContent=label;}
+  catch(err){window.smoothscarTrack?.('form_post_error');inFlight=false;error.textContent=controller.signal.aborted?'We couldn’t confirm your request. Email '+inbox+' and we can check it for you.':'We couldn’t send your request. Try again or email '+inbox+'.';button.disabled=false;button.classList?.remove('is-sending');button.textContent=label;}
   finally{clearTimeout(timeout);}
  });
 })();
@@ -39,12 +39,12 @@
   const base=value==='BioRNA-C'?line(value,size):value==='BioRNA AntiScar'?line(value,size):line('BioRNA AntiScar','8')+line('BioRNA-C','8');
   const qty=Math.floor(Number(form.elements.quantity&&form.elements.quantity.value));
   const ladder=bundles[value]&&bundles[value][size];
-  if(!ladder||!Number.isInteger(qty)||qty<1){summary.innerHTML=base;return;}
+  if(!ladder||!Number.isInteger(qty)||qty<1){summary.innerHTML=base;summary.classList?.remove('swap-in');void summary.offsetWidth;summary.classList?.add('swap-in');return;}
   const maxPacks=size==='24'?3:size==='2'?1:4;
   const total=qty<=maxPacks?ladder.packs[qty]:ladder.packs[maxPacks]+(qty-maxPacks)*ladder.single;
   const save=qty*ladder.single-total;
   const boxes=qty===1?'1 box':qty+' boxes';
-  summary.innerHTML=base+'<p><strong>'+boxes+': '+money(total)+' total'+(save>0?' · Save '+money(save)+' vs individual boxes':'')+'.</strong></p>';
+  summary.innerHTML=base+'<p><strong>'+boxes+': '+money(total)+' total'+(save>0?' · Save '+money(save)+' vs individual boxes':'')+'.</strong></p>';summary.classList?.remove('swap-in');void summary.offsetWidth;summary.classList?.add('swap-in');
  };
  form.elements.product.addEventListener('change',update);
  if(form.elements.quantity)form.elements.quantity.addEventListener('input',update);

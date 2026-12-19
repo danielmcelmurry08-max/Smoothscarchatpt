@@ -311,3 +311,111 @@ html.lenis,html.lenis body{height:auto}
  .home-page .hero-inner>.real-product img{max-height:320px}
  .patient-protocol>.product-photo{margin-block:18px}
 }
+
+/* Micro-transitions — Dec 19 2026 (preview build). Motion only; no copy
+   or layout changes. Every effect is additive: without transitions.js
+   (or with reduced motion) the site renders exactly as before.
+   - Magnetic CTAs: transform is driven by transitions.js (.magnet-on /
+     .magnet-off only tune the easing; .btn-label is the wrapped label).
+   - Tab pill: .tab-pill is inserted by transitions.js behind the active
+     About tab; the front edge (left) starts first on a spring curve and
+     the width follows a touch behind, so the pill stretches then settles.
+   - Skeleton handoff: lazy images shimmer until loaded, then un-blur.
+   - Origin-aware menu: the mobile nav panel grows from the menu button
+     (top right) instead of appearing flat.
+   - Button-to-progress: the quote submit button fills like a progress
+     bar while its request is in flight (.is-sending, set by quote.js)
+     and drains back if the request fails and the button is restored. */
+.btn-label{display:inline-block;pointer-events:none;transition:transform .18s ease-out}
+.btn.magnet-on{transition:transform .12s ease-out}
+.btn.magnet-off{transition:transform .45s cubic-bezier(.2,.9,.25,1.35)}
+.btn.magnet-off .btn-label{transition:transform .45s cubic-bezier(.2,.9,.25,1.35)}
+
+.about-tabs{position:relative}
+.about-tabs button{position:relative;z-index:1}
+.about-tabs.has-pill button{background:transparent}
+.about-tabs.has-pill button[aria-selected="true"]{background:transparent;border-color:transparent;color:#fff}
+.tab-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:100px;background:var(--navy);z-index:0;pointer-events:none;transition:left .26s cubic-bezier(.3,1.25,.4,1) .02s,width .24s ease-in,top .24s ease,height .24s ease}
+
+.skel-img{background:linear-gradient(100deg,#e4edf9 40%,#f2f7fd 50%,#e4edf9 60%);background-size:200% 100%;animation:skel-shimmer 1.4s linear infinite;filter:blur(7px) saturate(.92);opacity:.6}
+.skel-img.skel-loaded{background:none;animation:none;filter:none;opacity:1;transition:filter .55s ease,opacity .55s ease}
+
+@keyframes skel-shimmer{from{background-position:120% 0}to{background-position:-80% 0}}
+
+@media(max-width:1199px){
+ .conversion-update .glass-nav-ready.nav-open .navlinks,.conversion-update .glass-nav-ready.nav-open .social-links-top{animation:nav-grow .3s cubic-bezier(.2,.9,.3,1.12);transform-origin:top right}
+}
+@keyframes nav-grow{from{opacity:0;transform:scale(.95) translateY(-7px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+form[data-quote-form] button[type="submit"]{position:relative;overflow:hidden}
+form[data-quote-form] button[type="submit"]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.3);transition:width .35s ease}
+form[data-quote-form] button[type="submit"].is-sending::after{width:88%;transition:width 11s cubic-bezier(.15,.6,.35,1)}
+
+.result-slider .slider-line{transform-origin:50% 50%}
+
+@media (prefers-reduced-motion: reduce){
+ .tab-pill{transition:none}
+ .skel-img{animation:none;filter:none;opacity:1}
+ .btn-label,.btn.magnet-on,.btn.magnet-off,.btn.magnet-off .btn-label{transition:none}
+ .conversion-update .glass-nav-ready.nav-open .navlinks,.conversion-update .glass-nav-ready.nav-open .social-links-top{animation:none}
+ form[data-quote-form] button[type="submit"]::after{transition:none}
+}
+
+/* Micro-transitions, second pass — Dec 19 2026 (preview build).
+   UX principles applied: pulse-to-confirm success, expand-the-same-
+   element, crossfade icons (blur + slight scale), reveal with masks,
+   stage the focus, frequency-of-use timing (everyday actions stay
+   at or under ~300ms; only rare moments — a submitted inquiry, a
+   first image reveal — run longer). */
+
+/* Pulse to confirm success: transitions.js inserts a decorative
+   .confirm-check before the "Your inquiry is received." heading on
+   the confirmation pages. The check draws itself, the ring pulses
+   once, then everything rests — no looping. */
+.confirm-check{position:relative;display:inline-grid;place-items:center;width:64px;height:64px;margin-bottom:20px}
+.confirm-check svg{width:64px;height:64px;display:block}
+.confirm-check .ring{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:176;stroke-dashoffset:176;animation:draw-stroke .55s ease-out forwards}
+.confirm-check .tick{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw-stroke .35s ease-out .4s forwards}
+.confirm-check::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy);opacity:0;animation:confirm-pulse .8s ease-out .45s 1}
+@keyframes draw-stroke{to{stroke-dashoffset:0}}
+@keyframes confirm-pulse{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+
+/* Crossfade icons, never hard swaps: the mobile menu's open/close
+   glyphs blur and scale through each other instead of display:none. */
+.glass-menu-toggle .menu-lines,.glass-menu-toggle .menu-close{display:block;transition:opacity .22s ease,filter .22s ease,transform .22s ease;transform-origin:12px 12px}
+.nav-open .glass-menu-toggle .menu-lines{display:block}
+.glass-menu-toggle .menu-close{opacity:0;filter:blur(2px);transform:scale(.8)}
+.nav-open .glass-menu-toggle .menu-close{opacity:1;filter:blur(0);transform:scale(1)}
+.nav-open .glass-menu-toggle .menu-lines{opacity:0;filter:blur(2px);transform:scale(.8)}
+
+/* Expand the same element: FAQ answers grow from their own summary
+   instead of popping in, and the About tab panels rise from the tab
+   row rather than swapping flat. */
+details[open]>:not(summary){animation:detail-in .22s ease-out;transform-origin:top center}
+@keyframes detail-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.about-panel:not([hidden]){animation:panel-in .26s ease-out}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* The quote summary re-prices on every change: crossfade the new
+   figures in (quote.js re-triggers .swap-in) instead of a hard swap. */
+#quote-product-summary.swap-in{animation:summary-in .22s ease-out}
+@keyframes summary-in{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* Reveal with masks: once a lazy image loads, a soft-edged mask
+   wipes it in over its shimmer instead of a plain fade. */
+.skel-img.skel-loaded{-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 98%);mask-image:linear-gradient(90deg,#000 55%,transparent 98%);-webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:skel-mask .6s ease-out forwards}
+@keyframes skel-mask{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* Stage the focus: while the mobile menu is open, the page behind
+   it dims and steps back a half-step. */
+main{transition:filter .25s ease}
+body:has(>header.nav-open) main{filter:brightness(.93) saturate(.97)}
+
+@media (prefers-reduced-motion: reduce){
+ .confirm-check .ring,.confirm-check .tick{animation:none;stroke-dashoffset:0}
+ .confirm-check::after{animation:none}
+ .glass-menu-toggle .menu-lines,.glass-menu-toggle .menu-close{transition:none}
+ details[open]>:not(summary),.about-panel:not([hidden]),#quote-product-summary.swap-in{animation:none}
+ .skel-img.skel-loaded{animation:none;-webkit-mask-image:none;mask-image:none}
+ main{transition:none}
+}
