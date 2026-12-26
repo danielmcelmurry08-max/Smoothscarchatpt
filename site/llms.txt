@@ -13,6 +13,10 @@ Customers request an itemized quote; checkout/payment is not processed on this s
 Customers: https://smoothscar.com/customer/
 Providers: https://smoothscar.com/provider/
 
+## For AI agents
+MCP endpoint: https://smoothscar.com/mcp — product details, retail quotes, the evidence summary and consultation booking for BioRNA AntiScar and BioRNA-C.
+Descriptor: https://smoothscar.com/.well-known/mcp.json
+
 ## Evidence, with its limits
 - Up to 95% reduction in scar volume: manufacturer-reported study, highest reported result, not the average. Individual results vary.
 - 85% no worsening after stopping: manufacturer-reported follow-up, mean 16.1 months. Not a guarantee of durability.
