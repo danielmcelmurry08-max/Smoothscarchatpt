@@ -7,14 +7,14 @@ const confirmation = await readFile('site/customer-confirmation.html', 'utf8');
 const code = await readFile('site/quote.js', 'utf8');
 for (const html of [customer, product]) {
  const bundles = html.split('id="bundles"')[1].split('</section>')[0];
- for (const [quantity, total, unit] of [[1,'500','500'], [2,'900','450'], [3,'1,250','416.67'], [4,'1,600','400']]) {
+ for (const [quantity, total, unit] of [[1,'660','660'], [2,'1,320','660'], [3,'1,980','660'], [4,'2,640','660']]) {
   assert.ok(bundles.includes('$' + total + '<span'));
   assert.ok(bundles.includes('$' + unit + ' per box'));
   assert.ok(bundles.includes('quantity=' + quantity + '#apply'));
  }
 }
 const quote = customer.split('id="apply"')[1].split('id="silicone-comparison"')[0];
-assert.deepEqual([...new Set([...quote.matchAll(/\$([\d,]+)/g)].map(match => match[1]))].sort(), ['18','25','500']);
+assert.deepEqual([...new Set([...quote.matchAll(/\$([\d,]+)/g)].map(match => match[1]))].sort(), ['18','25','660']);
 assert.ok(!quote.includes('data-review-subtotal'));
 assert.ok(!confirmation.includes('submitted-offer') && !confirmation.includes('Choose your supply'));
 assert.doesNotMatch(customer,/id="inquiry-review"|src="\/purchase-flow.js"/);
@@ -27,7 +27,7 @@ function mount(product, quantity, size='8') {
  runInNewContext(code,{URLSearchParams,location:{pathname:'/customer/',search:'',hash:''},document,window:{addEventListener(){}}});
  return summary.innerHTML;
 }
-for(const [product, quantity, size, total] of [['BioRNA-C','1','2','$135'],['BioRNA-C','4','8','$1,600'],['BioRNA-C','3','24','$3,000'],['BioRNA AntiScar','2','8','$900'],['BioRNA AntiScar','1','24','$1,150']]) {
+for(const [product, quantity, size, total] of [['BioRNA-C','1','2','$165'],['BioRNA-C','4','8','$2,640'],['BioRNA-C','3','24','$5,940'],['BioRNA AntiScar','2','8','$1,320'],['BioRNA AntiScar','1','24','$1,980']]) {
  const text=mount(product,quantity,size);
  assert.ok(text.includes(total+' total'));
  assert.ok(text.includes(size+' patches'));

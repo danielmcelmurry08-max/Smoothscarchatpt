@@ -9,9 +9,9 @@ const SCIENCE = 'https://smoothscar.com/scar-care-science/';
 const SAFETY = 'Start only after the wound is fully closed. Never apply to open or infected wounds. Ask your care team how long to continue.';
 
 const PACKS = {
-  '2-patch': { label: '2-patch starter box', patches: 2, price: 135 },
-  '8-patch': { label: '8-patch box', patches: 8, price: 500 },
-  '24-patch': { label: '24-patch box', patches: 24, price: 1150 },
+  '2-patch': { label: '2-patch starter box', patches: 2, price: 165 },
+  '8-patch': { label: '8-patch box', patches: 8, price: 660 },
+  '24-patch': { label: '24-patch box', patches: 24, price: 1980 },
 } as const;
 type PackKey = keyof typeof PACKS;
 
@@ -59,7 +59,7 @@ const TOOL_TEXT: Record<string, (args: any) => { text: string; structured?: Reco
           page: p.page,
           patches_per_box: 8,
           routine: 'Twice-weekly, worn 8-12 hours overnight',
-          retail_usd: { '2-patch': 135, '8-patch': 500, '24-patch': 1150 },
+          retail_usd: { '2-patch': 165, '8-patch': 660, '24-patch': 1980 },
         })),
         safety: SAFETY,
       },
