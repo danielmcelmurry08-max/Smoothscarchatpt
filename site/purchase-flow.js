@@ -18,8 +18,8 @@
   setText('[data-review-quantity]', quantity ? quantity + (quantity === 1 ? ' box' : ' boxes') : 'Confirm with our team');
   setText('[data-review-contact]', fields.email.value);
   setText('[data-review-shipping]', [fields.country.value, fields.postal_code.value].filter(Boolean).join(' · ') || 'Confirm with our team');
-  setText('[data-review-price]', product ? '$' + (size === '24' ? '1,980' : size === '2' ? '165' : '660') + ' per box' : 'AntiScar $660 · BioRNA-C $660');
-  const prices = size === '24' ? [1980, 3960, 5940] : size === '2' ? [165] : [660, 1320, 1980, 2640];
+  setText('[data-review-price]', product ? '$' + (size === '24' ? '1,980' : size === '2' ? '175' : '660') + ' per box' : 'AntiScar $660 · BioRNA-C $660');
+  const prices = size === '24' ? [1980, 3960, 5940] : size === '2' ? [175] : [660, 1320, 1980, 2640];
   const maxQuantity = size === '24' ? 3 : size === '2' ? 1 : 4;
   const total = Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity && product ? prices[quantity - 1] : null;
   setText('[data-review-bundle]', total ? '$' + total.toLocaleString('en-US') + ' before shipping and tax' : 'Confirmed in your itemized quote');

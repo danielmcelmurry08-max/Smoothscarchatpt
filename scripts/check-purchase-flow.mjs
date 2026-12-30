@@ -27,7 +27,7 @@ function mount(product, quantity, size='8') {
  runInNewContext(code,{URLSearchParams,location:{pathname:'/customer/',search:'',hash:''},document,window:{addEventListener(){}}});
  return summary.innerHTML;
 }
-for(const [product, quantity, size, total] of [['BioRNA-C','1','2','$165'],['BioRNA-C','4','8','$2,640'],['BioRNA-C','3','24','$5,940'],['BioRNA AntiScar','2','8','$1,320'],['BioRNA AntiScar','1','24','$1,980']]) {
+for(const [product, quantity, size, total] of [['BioRNA-C','1','2','$175'],['BioRNA-C','4','8','$2,640'],['BioRNA-C','3','24','$5,940'],['BioRNA AntiScar','2','8','$1,320'],['BioRNA AntiScar','1','24','$1,980']]) {
  const text=mount(product,quantity,size);
  assert.ok(text.includes(total+' total'));
  assert.ok(text.includes(size+' patches'));

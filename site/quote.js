@@ -30,7 +30,7 @@
  const form=document.querySelector('[data-quote-form]');
  const summary=document.querySelector('#quote-product-summary');
  if(!form||!summary)return;
- const bundles={'BioRNA AntiScar':{2:{single:165,packs:{1:165}},8:{single:660,packs:{1:660,2:1320,3:1980,4:2640}},24:{single:1980,packs:{1:1980,2:3960,3:5940}}},'BioRNA-C':{2:{single:165,packs:{1:165}},8:{single:660,packs:{1:660,2:1320,3:1980,4:2640}},24:{single:1980,packs:{1:1980,2:3960,3:5940}}}};
+ const bundles={'BioRNA AntiScar':{2:{single:175,packs:{1:175}},8:{single:660,packs:{1:660,2:1320,3:1980,4:2640}},24:{single:1980,packs:{1:1980,2:3960,3:5940}}},'BioRNA-C':{2:{single:175,packs:{1:175}},8:{single:660,packs:{1:660,2:1320,3:1980,4:2640}},24:{single:1980,packs:{1:1980,2:3960,3:5940}}}};
  const money=n=>'$'+n.toLocaleString('en-US');
  const line=(product,size)=>'<p><strong>'+product+' — $'+bundles[product][size].single.toLocaleString('en-US')+'/box, '+size+' patches'+(product==='BioRNA-C'?', twice weekly 8–12 hours.':'. Follow the instructions supplied in your pack.')+'</strong></p>';
  const update=()=>{
