@@ -148,6 +148,7 @@ textarea,input,select{min-width:0}
  .conversion-update header .navlinks{grid-column:1/-1;grid-row:2;border-radius:25px;padding:8px;margin:0;gap:5px;flex-wrap:wrap!important;width:100%;justify-content:center}
  .conversion-update header .navlinks>a:not(.btn){font-size:12px;min-height:44px;padding:9px 13px;background:rgba(255,255,255,.25)}
  .conversion-update header .social-links-top{grid-column:1/-1;grid-row:3;justify-self:center;justify-content:center;margin:0}
+ .conversion-update header .social-link{min-width:44px;min-height:44px}
  .conversion-update .glass-nav-ready:not(.nav-open) .navlinks,.conversion-update .glass-nav-ready:not(.nav-open) .social-links-top{display:none!important}
  .conversion-update .glass-nav-ready.nav-open .navlinks{display:flex!important}
  html{scroll-padding-top:90px}#apply{scroll-margin-top:90px}
